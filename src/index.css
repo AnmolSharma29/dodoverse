@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* Keep using the existing JS config (custom colors, fonts, shadows, animations). */
+@config "../tailwind.config.js";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-950 text-white font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(194, 242, 58, 0.3);
+    color: #fff;
+  }
+
+  /* Neon scrollbar */
+  ::-webkit-scrollbar {
+    width: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a11;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#c2f23a, #16d3f2);
+    border-radius: 999px;
+    border: 3px solid #0a0a11;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(#ff1e8e, #16d3f2);
+  }
+}
+
+@layer utilities {
+  /* Faint technical grid */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 46px 46px;
+  }
+
+  /* Glowing colour mesh for section atmosphere */
+  .bg-mesh {
+    background-image:
+      radial-gradient(42% 42% at 12% 18%, rgba(255, 30, 142, 0.20), transparent 60%),
+      radial-gradient(42% 52% at 88% 12%, rgba(22, 211, 242, 0.18), transparent 60%),
+      radial-gradient(52% 52% at 50% 108%, rgba(194, 242, 58, 0.16), transparent 62%);
+  }
+
+  /* Radial fade mask so grids dissolve at the edges */
+  .mask-fade {
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 55%, transparent 100%);
+  }
+
+  .text-glow-acid {
+    text-shadow: 0 0 22px rgba(194, 242, 58, 0.55);
+  }
+  .text-glow-magenta {
+    text-shadow: 0 0 22px rgba(255, 30, 142, 0.55);
+  }
+  .text-glow-brand {
+    text-shadow: 0 0 22px rgba(124, 58, 237, 0.55);
+  }
+
+  /* Animated gradient text */
+  .text-gradient {
+    background: linear-gradient(100deg, #c2f23a, #16d3f2 45%, #ff1e8e 90%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    @apply animate-shine;
+  }
+
+  /* Subtle film grain overlay */
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Marquee fade edges */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .clip-tag {
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  }
+}
